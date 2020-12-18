@@ -7,10 +7,12 @@ import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
 import com.vaadin.flow.server.Version;
 
 @SuppressWarnings("serial")
 @Route(value="About", layout=MainView.class)
+@RouteAlias(value = "", layout = MainView.class)
 public class AboutView extends Composite<Div> implements HasDynamicTitle {
 
     public AboutView() {
@@ -20,7 +22,7 @@ public class AboutView extends Composite<Div> implements HasDynamicTitle {
         Paragraph app = new Paragraph();
         app.setText(getTranslation("application.name"));
     
-        TextField version = new TextField("Version");
+        TextField version = new TextField(getTranslation("vaadin.flow.version"));
         version.setReadOnly(true);
         version.setValue(Version.getFullVersion());
 

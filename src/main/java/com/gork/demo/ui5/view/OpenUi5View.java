@@ -26,14 +26,18 @@ import com.gork.ui5.Ui5Calendar;
 import com.gork.ui5.Ui5Card;
 import com.gork.ui5.Ui5DatePicker;
 import com.gork.ui5.Ui5Icon;
+import com.gork.ui5.Ui5Input;
 import com.gork.ui5.Ui5List;
 import com.gork.ui5.Ui5ListGroupHeader;
 import com.gork.ui5.Ui5ListItem;
+import com.gork.ui5.Ui5MultiInput;
 import com.gork.ui5.Ui5Popover;
 import com.gork.ui5.Ui5ProductSwitch;
 import com.gork.ui5.Ui5ProductSwitchItem;
+import com.gork.ui5.Ui5ProgressIndicator;
 import com.gork.ui5.Ui5RadioButton;
 import com.gork.ui5.Ui5RadioButton.ValueState;
+import com.gork.ui5.Ui5RatingIndicator;
 import com.gork.ui5.Ui5SegmentedButton;
 import com.gork.ui5.Ui5ShellBar;
 import com.gork.ui5.Ui5Switch;
@@ -50,14 +54,14 @@ import com.gork.ui5.Ui5Timeline;
 import com.gork.ui5.Ui5TimelineItem;
 import com.gork.ui5.Ui5ToggleButton;
 import com.gork.ui5.Ui5ToggleButton.ToggleButtonDesign;
-import com.gork.ui5.Ui5WheelSlider;
-import com.gork.ui5.Ui5WheelSliderItem;
+import com.gork.ui5.Ui5Token;
 import com.gork.ui5.Ui5BusyIndicator.BusyIndicatorSize;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
@@ -106,6 +110,7 @@ public class OpenUi5View extends Composite<Div> implements HasDynamicTitle {
 
 		getContent().add(ui5ShellBar);
 
+
 		//---------- UI5 Popover (Part of ShellBar) ----------
 		Ui5Popover ui5Popover = new Ui5Popover();
 		ui5Popover.setTitle("Products");
@@ -146,7 +151,39 @@ public class OpenUi5View extends Composite<Div> implements HasDynamicTitle {
 		Ui5Icon ui5Icon2 = new Ui5Icon();
 		ui5Icon2.setIcon("activate");
 
-		getContent().add(ui5Icon, ui5Icon2);
+		Ui5Icon ui5Icon3 = new Ui5Icon();
+		ui5Icon3.setIcon("tnt/antenna");
+
+		Ui5Icon ui5Icon4 = new Ui5Icon();
+		ui5Icon4.setIcon("employee");
+
+		getContent().add(ui5Icon, ui5Icon2, ui5Icon3, ui5Icon4);
+
+
+		//---------- UI5 Input ----------
+		getContent().add(new H3("Input"));
+
+		Ui5Input ui5Input = new Ui5Input();
+		ui5Input.setValue("Just some test value");
+
+		getContent().add(ui5Input);
+
+
+		//---------- UI5 MultiInput ----------
+		getContent().add(new H3("Multi Input"));
+
+		Ui5MultiInput ui5MultiInput = new Ui5MultiInput();
+		ui5MultiInput.setShowSuggestions(true);
+		ui5MultiInput.setShowValueHelpIcon(true);
+
+		Ui5Token token1 = new Ui5Token("Token A");
+		token1.add("Token 1");
+		Ui5Token token2 = new Ui5Token("Token B");
+		Ui5Token token3 = new Ui5Token("Token C");
+		ui5MultiInput.add(token1, token2, token3, new Span("bla"));
+		ui5MultiInput.add("xx");
+
+		getContent().add(ui5MultiInput);
 
 
 		//---------- UI5 Avatar ----------
@@ -426,6 +463,24 @@ public class OpenUi5View extends Composite<Div> implements HasDynamicTitle {
 		getContent().add(ui5Table);
 
 
+		//---------- UI5 Empty Table ----------
+		getContent().add(new H3("Empty Table"));
+
+		Ui5Table ui5EmptyTable = new Ui5Table();
+
+		// Table Columns
+		Ui5TableColumn col1e = new Ui5TableColumn();
+		col1e.add("1st column");
+		Ui5TableColumn col2e = new Ui5TableColumn();
+		col2e.add("2nd column");
+		Ui5TableColumn col3e = new Ui5TableColumn();
+		col3e.add("last column");
+
+		ui5EmptyTable.add(col1e, col2e, col3e);
+
+		getContent().add(ui5EmptyTable);
+
+
 		//---------- UI5 Card ----------
 		getContent().add(new H3("Card"));
 
@@ -472,9 +527,50 @@ public class OpenUi5View extends Composite<Div> implements HasDynamicTitle {
 		getContent().add(ui5Card1);
 
 
+		//---------- UI5 RatingIndicator ----------
+		getContent().add(new H3("Rating Indicator"));
+
+		Ui5RatingIndicator ui5RatingIndicator = new Ui5RatingIndicator();
+		ui5RatingIndicator.setValue(4);
+		getContent().add(ui5RatingIndicator);
+
+		Ui5SegmentedButton ui5SegmentedButtonRating = new Ui5SegmentedButton();
+
+		Ui5ToggleButton ui5ToggleButton_0 = new Ui5ToggleButton();
+		ui5ToggleButton_0.add("0");
+		
+		Ui5ToggleButton ui5ToggleButton_1 = new Ui5ToggleButton();
+		ui5ToggleButton_1.add("1");
+		
+		Ui5ToggleButton ui5ToggleButton_2 = new Ui5ToggleButton();
+		ui5ToggleButton_2.add("2");
+
+		Ui5ToggleButton ui5ToggleButton_3 = new Ui5ToggleButton();
+		ui5ToggleButton_3.add("3");
+		ui5ToggleButton_3.setPressed(true);
+
+		Ui5ToggleButton ui5ToggleButton_4= new Ui5ToggleButton();
+		ui5ToggleButton_4.add("4");
+
+		Ui5ToggleButton ui5ToggleButton_5 = new Ui5ToggleButton();
+		ui5ToggleButton_5.add("5");
+
+		ui5SegmentedButtonRating.add(ui5ToggleButton_0, ui5ToggleButton_1, ui5ToggleButton_2,
+				ui5ToggleButton_3, ui5ToggleButton_4, ui5ToggleButton_5);
+		
+		getContent().add(ui5SegmentedButtonRating);
+
+
+		//---------- UI5 ProgressIndicator ----------
+		getContent().add(new H3("Progress Indicator"));
+
+		Ui5ProgressIndicator ui5ProgressIndicator = new Ui5ProgressIndicator(); 
+		getContent().add(ui5ProgressIndicator);
+
+
 		//---------- Copyright ----------
         Paragraph copyright = new Paragraph();
-		copyright.setText("(c) Gork 2020ff");
+		copyright.setText(getTranslation("copyright"));
 		copyright.addClassName("copyright");
 
 		getContent().add(copyright);
