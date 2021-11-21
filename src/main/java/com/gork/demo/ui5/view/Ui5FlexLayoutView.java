@@ -25,12 +25,12 @@ import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
 @SuppressWarnings("serial")
-@Route(value="Flex", layout=MainView.class)
-public class OpenUi5DynView extends Composite<Div> implements HasDynamicTitle {
+@Route(value="Ui5-Flex-Layout", layout=MainView.class)
+public class Ui5FlexLayoutView extends Composite<Div> implements HasDynamicTitle {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(OpenUi5DynView.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(Ui5FlexLayoutView.class);
 
-	public OpenUi5DynView() {
+	public Ui5FlexLayoutView() {
     	LOGGER.info("Constructor ...");
 
     	//---------- Title ----------
@@ -74,7 +74,7 @@ public class OpenUi5DynView extends Composite<Div> implements HasDynamicTitle {
 
 		//---------- Copyright ----------
         Paragraph copyright = new Paragraph();
-		copyright.setText("(c) Gork 2020ff");
+		copyright.setText(getTranslation("copyright"));
 		copyright.addClassName("copyright");
 
 		getContent().add(copyright);
