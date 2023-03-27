@@ -4,14 +4,14 @@
  */
 package com.gork.demo.ui5.view;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.gork.ui5.Ui5Avatar;
 import com.gork.ui5.Ui5FlexibleColumnLayout;
-import com.gork.ui5.Ui5FlexibleColumnLayout.Layout;
+import com.gork.ui5.Ui5FlexibleColumnLayout.FCLLayout;
 import com.gork.ui5.Ui5FlexibleColumnLayout.Slot;
 import com.gork.ui5.Ui5List;
 import com.gork.ui5.Ui5ListGroupHeader;
@@ -42,12 +42,12 @@ public class Ui5FlexLayoutView extends Composite<Div> implements HasDynamicTitle
 		getContent().add(new H3("FlexibleColumnLayout"));
 
 		Ui5FlexibleColumnLayout ui5FlexibleColumnLayout = new Ui5FlexibleColumnLayout();
-		ui5FlexibleColumnLayout.setLayout(Layout.ThreeColumnsStartExpandedEndHidden);
+		ui5FlexibleColumnLayout.setLayout(FCLLayout.ThreeColumnsStartExpandedEndHidden);
 
 
 		// Content of startColumn
 		Ui5List ui5List = new Ui5List();
-		ui5List.setHeader("A List containing a few items");
+		ui5List.setHeaderText("A List containing a few items");
 
 		Ui5ListGroupHeader group1 = new Ui5ListGroupHeader();
 		group1.add("Group of items");

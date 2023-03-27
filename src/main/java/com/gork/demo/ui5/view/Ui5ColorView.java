@@ -6,16 +6,14 @@
  */
 package com.gork.demo.ui5.view;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.gork.ui5.Ui5Button;
 import com.gork.ui5.Ui5ColorPalette;
 import com.gork.ui5.Ui5ColorPaletteItem;
 import com.vaadin.flow.component.Composite;
-import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H3;
@@ -49,17 +47,11 @@ public class Ui5ColorView extends Composite<Div> implements HasDynamicTitle {
 		palette.add(new Ui5ColorPaletteItem("cyan"));
 		palette.add(new Ui5ColorPaletteItem("pink"));
 
-		palette.setValue("pink");
-
-		Button get = new Button("Get color");
-		get.addClickListener(e ->{
-			Notification.show("Clicked 'get'");
-			Notification.show("Selected color=" + palette.getValue());
+		palette.addItemClickListener(e -> {
+			Notification.show("Selected color=" + e.getSource());
 		});
 
-		Ui5Button ui5get = new Ui5Button("Get color");
-
-		getContent().add(palette, get, ui5get);
+		getContent().add(palette);
 
 		//---------- Copyright ----------
         Paragraph copyright = new Paragraph();

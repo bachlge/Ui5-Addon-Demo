@@ -1,5 +1,8 @@
 /*  ui5-demo */
 
+@import 'shared-styles.css';
+@import 'vaadin-text-field-styles.css';
+
 vaadin-license-dialog, vaadin-license-box {
 	display: none;
 }

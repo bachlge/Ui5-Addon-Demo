@@ -8,15 +8,15 @@
  */
 package com.gork.demo.ui5.view;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.gork.ui5.Ui5Avatar;
+import com.gork.ui5.Ui5Avatar.AvatarColorScheme;
+import com.gork.ui5.Ui5Avatar.AvatarShape;
 import com.gork.ui5.Ui5Avatar.AvatarSize;
-import com.gork.ui5.Ui5Avatar.BackgroundColor;
-import com.gork.ui5.Ui5Avatar.Shape;
 import com.gork.ui5.Ui5AvatarGroup;
 import com.gork.ui5.Ui5Badge;
 import com.gork.ui5.Ui5Badge.ColorScheme;
@@ -32,6 +32,8 @@ import com.gork.ui5.Ui5Button.ButtonDesign;
 import com.gork.ui5.Ui5Calendar;
 import com.gork.ui5.Ui5Card;
 import com.gork.ui5.Ui5Carousel;
+import com.gork.ui5.Ui5CheckBox;
+import com.gork.ui5.Ui5CheckBox.CheckboxValueState;
 import com.gork.ui5.Ui5DatePicker;
 import com.gork.ui5.Ui5Icon;
 import com.gork.ui5.Ui5IllustratedMessage;
@@ -55,6 +57,7 @@ import com.gork.ui5.Ui5RatingIndicator;
 import com.gork.ui5.Ui5SegmentedButton;
 import com.gork.ui5.Ui5ShellBar;
 import com.gork.ui5.Ui5Slider;
+import com.gork.ui5.Ui5SplitButton;
 import com.gork.ui5.Ui5Switch;
 import com.gork.ui5.Ui5Tab;
 import com.gork.ui5.Ui5Tab.SemanticColor;
@@ -68,7 +71,6 @@ import com.gork.ui5.Ui5TimePicker;
 import com.gork.ui5.Ui5Timeline;
 import com.gork.ui5.Ui5TimelineItem;
 import com.gork.ui5.Ui5ToggleButton;
-import com.gork.ui5.Ui5ToggleButton.ToggleButtonDesign;
 import com.gork.ui5.Ui5Token;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.Div;
@@ -99,23 +101,28 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5Avatar ui5Avatar1 = new Ui5Avatar();
 		ui5Avatar1.setInitials("GB");
 
-		Ui5Avatar ui5Avatar2 = new Ui5Avatar();
-		ui5Avatar2.setIcon("employee");
+		Ui5Avatar ui5Avatar2 = new Ui5Avatar("XY");
+//		ui5Avatar2.setIcon("employee");
 		ui5Avatar2.setSize(AvatarSize.L);
-		ui5Avatar2.setBackgroundColor(BackgroundColor.Accent3);
+		ui5Avatar2.setColorScheme(AvatarColorScheme.Accent10);
 
-		getContent().add(ui5Avatar1, ui5Avatar2);
+		Ui5Avatar ui5Avatar3 = new Ui5Avatar("XZ");
+		ui5Avatar3.setShape(AvatarShape.Square);
+//		ui5Avatar3.setIcon("menu");
+		ui5Avatar3.setSize(AvatarSize.XS);
+		ui5Avatar3.setColorScheme(AvatarColorScheme.Accent3);
+
+		getContent().add(ui5Avatar1, ui5Avatar2, ui5Avatar3);
 
 
 		//---------- UI5 Avatar Group ----------
 		getContent().add(new H3("Avatar Group"));
 
+		Ui5Avatar groupedAvatar1 = new Ui5Avatar("1");
+		Ui5Avatar groupedAvatar2 = new Ui5Avatar("2");
+		Ui5Avatar groupedAvatar3 = new Ui5Avatar("3");
+
 		Ui5AvatarGroup avatarGroup = new Ui5AvatarGroup();
-
-		Ui5Avatar groupedAvatar1 = new Ui5Avatar("A1");
-		Ui5Avatar groupedAvatar2 = new Ui5Avatar("A2");
-		Ui5Avatar groupedAvatar3 = new Ui5Avatar("A3");
-
 		avatarGroup.add(groupedAvatar1, groupedAvatar2, groupedAvatar3);
 		getContent().add(avatarGroup);
 
@@ -127,11 +134,12 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		ui5Badge1.add("just some bla bla");
 
 		Ui5Badge ui5Badge2 = new Ui5Badge();
-		ui5Badge2.setColor(ColorScheme.C4);
+		ui5Badge2.setColorScheme(ColorScheme.C4);
 		ui5Badge2.add("just more bla bla");
 
 		Ui5Badge ui5Badge3 = new Ui5Badge();
-		ui5Badge3.setColor(ColorScheme.C6);
+		ui5Badge3.setColorScheme(ColorScheme.C6);
+		ui5Badge3.addIcon(new Ui5Icon("add"));
 		ui5Badge3.add("even more bla bla");
 
 		getContent().add(ui5Badge1, ui5Badge2, ui5Badge3);
@@ -180,11 +188,11 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		getContent().add(new H3("Busy Indicator"));
 
 		Ui5BusyIndicator ui5BusyIndicator1 = new Ui5BusyIndicator();
-		ui5BusyIndicator1.setAcive(true);
+		ui5BusyIndicator1.setActive(true);
 		ui5BusyIndicator1.setSize(BusyIndicatorSize.Medium);
 
 		Ui5BusyIndicator ui5BusyIndicator2 = new Ui5BusyIndicator();
-		ui5BusyIndicator2.setAcive(false);
+		ui5BusyIndicator2.setActive(false);
 		ui5BusyIndicator2.setSize(BusyIndicatorSize.Small);
 
 		Ui5ToggleButton ui5ToggleButton3 = new Ui5ToggleButton();
@@ -244,6 +252,18 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		ui5Carousel.add("content4");
 
 		getContent().add(ui5Carousel);
+
+		
+		//---------- UI5 Checkbox ----------
+		getContent().add(new H3("Checkbox"));
+
+		Ui5CheckBox ui5Checkbox1 = new Ui5CheckBox();
+		Ui5CheckBox ui5Checkbox2 = new Ui5CheckBox();
+		ui5Checkbox2.setText("Check2");
+		Ui5CheckBox ui5Checkbox3 = new Ui5CheckBox();
+		ui5Checkbox3.setValueState(CheckboxValueState.Success);
+
+		getContent().add(ui5Checkbox1, ui5Checkbox2, ui5Checkbox3);
 
 
 		//---------- UI5 DatePicker & TimePicker ----------
@@ -314,7 +334,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		getContent().add(new H3("List"));
 
 		Ui5List ui5List = new Ui5List();
-		ui5List.setHeader("A List containing a few items");
+		ui5List.setHeaderText("A List containing a few items");
 
 		Ui5ListGroupHeader group1 = new Ui5ListGroupHeader();
 		group1.add("Group of items");
@@ -327,28 +347,28 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		li3.add("Item #3");
 
 		ui5List.add(group1, li1, li2, li3);
-		ui5List.setFooter("List contains " + ui5List.getNumItems() + " items");
+		ui5List.setFooterText("List contains " + ui5List.getNumItems() + " items");
 
 		getContent().add(ui5List);
 
 
 		Ui5List ui5List2 = new Ui5List();
-		ui5List2.setHeader("A More Complex List");
+		ui5List2.setHeaderText("A More Complex List");
 
 		Ui5ListItem li2a = new Ui5ListItem();
 		li2a.setIcon("folder-blank");
-		li2a.setInfo("item info 1");
+		li2a.setAdditionalText("item info 1");
 		li2a.setDescription("item description 1");
 
 		Ui5ListItem li2b = new Ui5ListItem();
 		li2b.setIcon("employee");
-		li2b.setInfo("item info 2");
+		li2b.setAdditionalText("item info 2");
 		li2b.setDescription("item description 2");
 
 		Ui5ListItem li2c = new Ui5ListItem();
 
 		ui5List2.add(li2a, li2b, li2c);
-		ui5List2.setFooter("List contains " + ui5List2.getNumItems() + " items");
+		ui5List2.setFooterText("List contains " + ui5List2.getNumItems() + " items");
 
 		getContent().add(ui5List2);
 
@@ -364,7 +384,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 
 		Ui5MessageStrip ui5MessageStrip2 = new Ui5MessageStrip();
 		ui5MessageStrip2.setDesign(MessageStripDesign.Negative);
-		ui5MessageStrip2.setIcon("employee");
+//		ui5MessageStrip2.setIcon("employee");
 		ui5MessageStrip2.setHideIcon(false);
 		ui5MessageStrip2.setHideIcon(false);
 		ui5MessageStrip2.add("Error Massage");
@@ -402,18 +422,18 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5ProductSwitch ui5ProductSwitch = new Ui5ProductSwitch();
 
 		Ui5ProductSwitchItem item1 = new Ui5ProductSwitchItem();
-		item1.setHeading("Prod 1");
-		item1.setSubtitle("Subtitle 1");
+		item1.setTitleText("Prod 1");
+		item1.setSubtitleText("Subtitle 1");
 		item1.setIcon("employee");
 		item1.setTargetSrc("http://hochrad.net/");
 		Ui5ProductSwitchItem item2 = new Ui5ProductSwitchItem();
-		item2.setHeading("Prod 2");
+		item2.setTitleText("Prod 2");
 		item2.setIcon("factory");
 		Ui5ProductSwitchItem item3 = new Ui5ProductSwitchItem();
-		item3.setHeading("Prod 3");
+		item3.setTitleText("Prod 3");
 		item3.setIcon("menu");
 		Ui5ProductSwitchItem item4 = new Ui5ProductSwitchItem();
-		item4.setHeading("Prod 4");
+		item4.setTitleText("Prod 4");
 		item4.setIcon("loan");
 
 		ui5ProductSwitch.add(item1, item2, item3, item4);
@@ -541,7 +561,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 
 		Ui5ShellBar ui5ShellBar = new Ui5ShellBar();
 		ui5ShellBar.setId("shellbar");
-		ui5ShellBar.setTitle("Shell Bar Title");
+		ui5ShellBar.setPrimaryTitle("Shell Bar Title");
 		ui5ShellBar.setSecondaryTitle("Subtitle");
 
 		ui5ShellBar.showNotifications(true);
@@ -551,7 +571,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5Avatar userAvatar = new Ui5Avatar();
 		userAvatar.setIcon("employee");
 		userAvatar.setSlot("profile");
-		userAvatar.setShape(Shape.Circle);
+		userAvatar.setShape(AvatarShape.Circle);
 		ui5ShellBar.add(userAvatar);
 
 		// Menu
@@ -584,6 +604,16 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 
 		getContent().add(ui5Slider, ui5Slider2);
 
+		
+		//---------- UI5 Split Button ----------
+		getContent().add(new H3("Split Button"));
+
+		Ui5SplitButton ui5SplitButton = new Ui5SplitButton();
+		ui5SplitButton.add("Save");
+		ui5SplitButton.add("Save A");
+		ui5SplitButton.add("Save B");
+		getContent().add(ui5SplitButton);
+
 
 		//---------- UI5 Switch ----------
 		getContent().add(new H3("Switches"));
@@ -602,10 +632,10 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 
 		Ui5ToggleButton ui5ToggleButton = new Ui5ToggleButton();
 		ui5ToggleButton.add("Toggle me!");
-		ui5ToggleButton.setDesign(ToggleButtonDesign.Positive);
+		ui5ToggleButton.setDesign(ButtonDesign.Positive);
 
 		Ui5ToggleButton ui5ToggleButton2 = new Ui5ToggleButton();
-		ui5ToggleButton2.setDesign(ToggleButtonDesign.Negative);
+		ui5ToggleButton2.setDesign(ButtonDesign.Negative);
 		ui5ToggleButton2.setIcon("employee");
 		ui5ToggleButton2.add("Stop!");
 		ui5ToggleButton2.setIconEnd(true);
@@ -644,7 +674,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		tab1.setText("Tab1");
 		tab1.setAdditionalText("Additionl1");
 		tab1.setIcon("employee");
-		tab1.setSemanticColor(SemanticColor.Positive);
+		tab1.setDesign(SemanticColor.Positive);
 		tab1.add("Content Placeholder in Icon+Text-Tab1");
 
 		Ui5Tab tab2 = new Ui5Tab();
@@ -743,7 +773,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		timeItem3.setIcon("employee");
 		timeItem3.setItemName("Item 3 Name");
 		Paragraph timeItem3Content = new Paragraph();
-		timeItem3Content.setText("some content<br>line2<br>line3");
+		timeItem3Content.setText("some content<br>line2\nline3");
 		timeItem3.add(timeItem3Content);
 
 		ui5Timeline.add(timeItem1, timeItem2, timeItem3);

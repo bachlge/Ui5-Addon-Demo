@@ -5,13 +5,13 @@
  */
 package com.gork.demo.ui5.view;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.gork.ui5.Ui5Avatar;
-import com.gork.ui5.Ui5Avatar.Shape;
+import com.gork.ui5.Ui5Avatar.AvatarShape;
 import com.gork.ui5.Ui5ListItem;
 import com.gork.ui5.Ui5ShellBar;
 import com.gork.ui5.Ui5SideNavigation;
@@ -41,7 +41,7 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
 		//---------- UI5 Shell Bar ----------
 		Ui5ShellBar shellBar = new Ui5ShellBar();
 		shellBar.setId("shellbar");
-		shellBar.setTitle("Shell Bar Title");
+		shellBar.setPrimaryTitle("Shell Bar Title");
 		shellBar.setSecondaryTitle("Subtitle");
 
 		shellBar.showNotifications(true);
@@ -51,7 +51,7 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
 		Ui5Avatar userAvatar = new Ui5Avatar();
 		userAvatar.setIcon("employee");
 		userAvatar.setSlot("profile");
-		userAvatar.setShape(Shape.Circle);
+		userAvatar.setShape(AvatarShape.Circle);
 		shellBar.add(userAvatar);
 
 		// Menu
