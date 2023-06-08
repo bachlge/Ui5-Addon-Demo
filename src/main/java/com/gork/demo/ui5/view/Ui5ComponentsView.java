@@ -37,6 +37,7 @@ import com.gork.ui5.Ui5CheckBox.CheckboxValueState;
 import com.gork.ui5.Ui5DatePicker;
 import com.gork.ui5.Ui5Icon;
 import com.gork.ui5.Ui5IllustratedMessage;
+import com.gork.ui5.Ui5IllustratedMessage.IllustrationMessageSize;
 import com.gork.ui5.Ui5IllustratedMessage.IllustrationMessageType;
 import com.gork.ui5.Ui5Input;
 import com.gork.ui5.Ui5Label;
@@ -217,6 +218,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 
 		Ui5Button ui5Button3 = new Ui5Button();
 		ui5Button3.setIcon("loan");
+		ui5Button3.setTooltip("this is the tooltip text for the icon-only button");
 
 		getContent().add(ui5Button1, ui5Button2, ui5Button3);
 
@@ -233,6 +235,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		getContent().add(new H3("Card"));
 
 		Ui5Card ui5Card = new Ui5Card();
+		ui5Card.setWidth("30%");
 		ui5Card.setIcon("loan");
 		ui5Card.setTitle("Text Card");
 		ui5Card.setSubTitle("Simple demo");
@@ -299,12 +302,18 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		//---------- UI5 IllustratedMessage ----------
 		getContent().add(new H3("Illustrated Message"));
 
-		Ui5IllustratedMessage ui5IllustratedMessage = new Ui5IllustratedMessage();
-		ui5IllustratedMessage.setTitle("Illustrated Message Title");
-		ui5IllustratedMessage.setSubTitle("Illustrated Message Sub Title");
-		ui5IllustratedMessage.setName(IllustrationMessageType.UnableToUpload);
+		Ui5IllustratedMessage ui5IllustratedMessage1 = new Ui5IllustratedMessage();
+		ui5IllustratedMessage1.setTitle("Illustrated Message Title");
+		ui5IllustratedMessage1.setSubTitle("Illustrated Message Sub Title");
+		ui5IllustratedMessage1.setName(IllustrationMessageType.UnableToUpload);
 
-		getContent().add(ui5IllustratedMessage);
+		Ui5IllustratedMessage ui5IllustratedMessage2 = new Ui5IllustratedMessage();
+		ui5IllustratedMessage2.setTitle("Illustrated Message Title");
+		ui5IllustratedMessage2.setSubTitle("Different Size");
+		ui5IllustratedMessage2.setName(IllustrationMessageType.TntLock);
+		ui5IllustratedMessage2.setSize(IllustrationMessageSize.Spot);
+
+		getContent().add(ui5IllustratedMessage1, ui5IllustratedMessage2);
 
 
 		//---------- UI5 Input ----------
@@ -460,12 +469,13 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		getContent().add(new H3("RadioButton"));
 
 		Div radioGroup = new Div();
+		radioGroup.setWidthFull();
 
-		Ui5RadioButton ui5RadioButton = new Ui5RadioButton();
-		ui5RadioButton.setName("Options");
-		ui5RadioButton.setText("Option 1");
-		ui5RadioButton.setSelected(true);
-		ui5RadioButton.setValueState(ValueState.None);
+		Ui5RadioButton ui5RadioButton1 = new Ui5RadioButton();
+		ui5RadioButton1.setName("Options");
+		ui5RadioButton1.setText("Option 1");
+		ui5RadioButton1.setChecked(true);
+		ui5RadioButton1.setValueState(ValueState.None);
 
 		Ui5RadioButton ui5RadioButton2 = new Ui5RadioButton();
 		ui5RadioButton2.setName("Options");
@@ -477,7 +487,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		ui5RadioButton3.setText("Option 3");
 		ui5RadioButton3.setValueState(ValueState.Error);
 
-		radioGroup.add(ui5RadioButton, ui5RadioButton2, ui5RadioButton3);
+		radioGroup.add(ui5RadioButton1, ui5RadioButton2, ui5RadioButton3);
 
 		getContent().add(radioGroup);
 
@@ -630,9 +640,10 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		//---------- UI5 ToggleButton ----------
 		getContent().add(new H3("ToggleButton"));
 
-		Ui5ToggleButton ui5ToggleButton = new Ui5ToggleButton();
-		ui5ToggleButton.add("Toggle me!");
-		ui5ToggleButton.setDesign(ButtonDesign.Positive);
+		Ui5ToggleButton ui5ToggleButton1 = new Ui5ToggleButton();
+		ui5ToggleButton1.add("Toggle me!");
+		ui5ToggleButton1.setDesign(ButtonDesign.Positive);
+		ui5ToggleButton1.setTooltip("Tooltip to Toggle Buttion 1");
 
 		Ui5ToggleButton ui5ToggleButton2 = new Ui5ToggleButton();
 		ui5ToggleButton2.setDesign(ButtonDesign.Negative);
@@ -642,7 +653,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		ui5ToggleButton2.setPressed(true);
 
 
-		getContent().add(ui5ToggleButton, ui5ToggleButton2);
+		getContent().add(ui5ToggleButton1, ui5ToggleButton2);
 
 
 		//---------- UI5 WheelSlider ----------
@@ -761,17 +772,17 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5Timeline ui5Timeline = new Ui5Timeline();
 
 		Ui5TimelineItem timeItem1 = new Ui5TimelineItem();
-		timeItem1.setItemName("Item 1 Name");
-		timeItem1.setTitle("Item 1 Title");
-		timeItem1.setSubTitle("Item 1 Subtitle");
+		timeItem1.setName("Item 1 Name");
+		timeItem1.setTitleText("Item 1 Title");
+		timeItem1.setSubtitleText("Item 1 Subtitle");
 
 		Ui5TimelineItem timeItem2 = new Ui5TimelineItem();
-		timeItem2.setItemName("Item 2 Name");
+		timeItem2.setName("Item 2 Name");
 		timeItem2.add("some content<br>line2<br>line3");
 
 		Ui5TimelineItem timeItem3 = new Ui5TimelineItem();
 		timeItem3.setIcon("employee");
-		timeItem3.setItemName("Item 3 Name");
+		timeItem3.setName("Item 3 Name");
 		Paragraph timeItem3Content = new Paragraph();
 		timeItem3Content.setText("some content<br>line2\nline3");
 		timeItem3.add(timeItem3Content);

@@ -20,10 +20,12 @@ import com.gork.ui5.Ui5Breadcrumbs;
 import com.gork.ui5.Ui5BreadcrumbsItem;
 import com.gork.ui5.Ui5Button;
 import com.gork.ui5.Ui5Button.ButtonDesign;
+import com.gork.ui5.Ui5CheckBox;
 import com.gork.ui5.Ui5Menu;
 import com.gork.ui5.Ui5MenuItem;
 import com.gork.ui5.Ui5RadioButton;
 import com.gork.ui5.Ui5RadioButton.ValueState;
+import com.gork.ui5.Ui5RangeSlider;
 import com.gork.ui5.Ui5Slider;
 import com.gork.ui5.Ui5Switch;
 import com.gork.ui5.Ui5ToggleButton;
@@ -34,6 +36,7 @@ import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
@@ -72,13 +75,13 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		ui5Breadcrumbs.add(ui5BreadcrumbsItem1, ui5BreadcrumbsItem2, ui5BreadcrumbsItem3);
 		ui5Breadcrumbs.setBla("demo-dummy-propery-value"); // string property to test `element.bla`-EventData
 		ui5Breadcrumbs.addItemClickListener(e -> {
-			LOGGER.info("View: Clicked - event-getSource=" + e.getSource().toString());
+			Notification.show("View: Clicked - event-getSource=" + e.getSource().toString());
 			e.getSource().getChildren().forEach(c -> {
-				LOGGER.info("View: Event Sourche Child=" + c.toString());
+				Notification.show("View: Event Sourche Child=" + c.toString());
 			});
-			LOGGER.info("View: Clicked - event-isFromClient=" + e.isFromClient());
-			LOGGER.info("View: Clicked - bla=" + e.getBla());
-			LOGGER.info("View: Clicked - on-Item=" + e.getS());
+			Notification.show("View: Clicked - event-isFromClient=" + e.isFromClient());
+			Notification.show("View: Clicked - bla=" + e.getBla());
+			Notification.show("View: Clicked - on-Item=" + e.getS());
 		});
 
 		getContent().add(ui5Breadcrumbs);
@@ -90,6 +93,9 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		Ui5Button ui5Button = new Ui5Button();
 		ui5Button.add("Click me!");
 		ui5Button.setIcon("employee");
+		ui5Button.addClickListener(e -> {
+			Notification.show("View: Button Clicked");
+		});
 
 		getContent().add(ui5Button);
 
@@ -100,6 +106,9 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		Ui5ToggleButton ui5ToggleButton = new Ui5ToggleButton();
 		ui5ToggleButton.add("Toggle me!");
 		ui5ToggleButton.setDesign(ButtonDesign.Positive);
+		ui5ToggleButton.addClickListener(e -> {
+			Notification.show("View: ToggleButton changed, pressed=" + e.getPressed());
+		});
 
 
 		getContent().add(ui5ToggleButton);
@@ -109,12 +118,13 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		getContent().add(new H3("RadioButton"));
 
 		Div radioGroup = new Div();
+		radioGroup.setSizeUndefined(); // otherswise won't show!
 
-		Ui5RadioButton ui5RadioButton = new Ui5RadioButton();
-		ui5RadioButton.setName("Options");
-		ui5RadioButton.setText("Option 1");
-		ui5RadioButton.setChecked(true);
-		ui5RadioButton.setValueState(ValueState.None);
+		Ui5RadioButton ui5RadioButton1 = new Ui5RadioButton();
+		ui5RadioButton1.setName("Options");
+		ui5RadioButton1.setText("Option 1");
+		ui5RadioButton1.setChecked(true);
+		ui5RadioButton1.setValueState(ValueState.None);
 
 		Ui5RadioButton ui5RadioButton2 = new Ui5RadioButton();
 		ui5RadioButton2.setName("Options");
@@ -126,15 +136,49 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		ui5RadioButton3.setText("Option 3");
 		ui5RadioButton3.setValueState(ValueState.Error);
 
-		radioGroup.add(ui5RadioButton, ui5RadioButton2, ui5RadioButton3);
+		ui5RadioButton1.addChangeListener(e -> {
+			Notification.show("View: Radio Button 1 - change-listener");
+		});
+		ui5RadioButton2.addChangeListener(e -> {
+			Notification.show("View: Radio Button 2 - change-listener");
+		});
+		ui5RadioButton3.addChangeListener(e -> {
+			Notification.show("View: Radio Button 3 - change-listener");
+		});
+
+		radioGroup.add(ui5RadioButton1, ui5RadioButton2, ui5RadioButton3);
 
 		getContent().add(radioGroup);
+
+
+		//---------- UI5 Checkbox ----------
+		getContent().add(new H3("Checkbox"));
+
+		Ui5CheckBox ui5CheckBox1 = new Ui5CheckBox();
+		ui5CheckBox1.setName("Checkbox 1");
+		ui5CheckBox1.setText("Checkbox 1");
+		ui5CheckBox1.setChecked();
+		ui5CheckBox1.addChangeListener(e -> {
+			Notification.show("View: CheckBox1 - change-listener - value=" + e.getChecked());
+		});
+
+		Ui5CheckBox ui5CheckBox2 = new Ui5CheckBox();
+		ui5CheckBox2.setName("Checkbox 2");
+		ui5CheckBox2.setText("Checkbox 2");
+		ui5CheckBox2.addChangeListener(e -> {
+			Notification.show("View: CheckBox2 - change-listener - value=" + e.getChecked());
+		});
+
+		getContent().add(ui5CheckBox1, ui5CheckBox2);
 
 
 		//---------- UI5 Switch ----------
 		getContent().add(new H3("Switches"));
 
 		Ui5Switch ui5Switch = new Ui5Switch();
+		ui5Switch.addChangeListener(e -> {
+			Notification.show("View: Switch - change-listener - value=" + e.getChecked());
+		});
 
 		getContent().add(ui5Switch);
 
@@ -143,9 +187,31 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		getContent().add(new H3("Slider"));
 
 		Ui5Slider ui5Slider = new Ui5Slider();
+		ui5Slider.setShowTickmarks(true);
+		ui5Slider.setLabelInterval(5);
+		ui5Slider.setStep(5);
 		ui5Slider.setValue(40);
+		ui5Slider.addChangeListener(e -> {
+			Notification.show("View:  Slider - change-listener - value=" + e.getValue());
+		});
 
 		getContent().add(ui5Slider);
+
+
+		//---------- UI5 RangeSlider ----------
+		getContent().add(new H3("Range Slider"));
+
+		Ui5RangeSlider ui5RangeSlider = new Ui5RangeSlider();
+		ui5RangeSlider.setMin(-5);
+		ui5RangeSlider.setMax(5);
+		ui5RangeSlider.setStartValue(-1);
+		ui5RangeSlider.setEndValue(4);
+		ui5RangeSlider.addChangeListener(e -> {
+			Notification.show("View: RangeSlider - change-listener");
+//			LOGGER.info("Ui5RangeSlider - ChangeEvent low=" + e.getStartValue() + ", high=" + e.getEndValue());
+		});
+
+		getContent().add(ui5RangeSlider);
 
 
 		//---------- UI5 Menu ----------
