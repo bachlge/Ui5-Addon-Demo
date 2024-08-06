@@ -14,7 +14,6 @@ import com.gork.ui5.Ui5FlexibleColumnLayout;
 import com.gork.ui5.Ui5FlexibleColumnLayout.FCLLayout;
 import com.gork.ui5.Ui5FlexibleColumnLayout.Slot;
 import com.gork.ui5.Ui5List;
-import com.gork.ui5.Ui5ListGroupHeader;
 import com.gork.ui5.Ui5ListItem;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.Div;
@@ -49,9 +48,6 @@ public class Ui5FlexLayoutView extends Composite<Div> implements HasDynamicTitle
 		Ui5List ui5List = new Ui5List();
 		ui5List.setHeaderText("A List containing a few items");
 
-		Ui5ListGroupHeader group1 = new Ui5ListGroupHeader();
-		group1.add("Group of items");
-
 		Ui5ListItem li1 = new Ui5ListItem();
 		li1.add("Item #1");
 		Ui5ListItem li2 = new Ui5ListItem();
@@ -59,7 +55,7 @@ public class Ui5FlexLayoutView extends Composite<Div> implements HasDynamicTitle
 		Ui5ListItem li3 = new Ui5ListItem();
 		li3.add("Item #3");
 
-		ui5List.add(group1, li1, li2, li3);
+		ui5List.add(li1, li2, li3);
 
 		ui5FlexibleColumnLayout.addToStart(ui5List);
 

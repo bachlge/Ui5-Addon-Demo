@@ -23,6 +23,8 @@ import com.gork.ui5.Ui5Button.ButtonDesign;
 import com.gork.ui5.Ui5CheckBox;
 import com.gork.ui5.Ui5Menu;
 import com.gork.ui5.Ui5MenuItem;
+import com.gork.ui5.Ui5MultiComboBox;
+import com.gork.ui5.Ui5MultiComboBoxItem;
 import com.gork.ui5.Ui5RadioButton;
 import com.gork.ui5.Ui5RadioButton.ValueState;
 import com.gork.ui5.Ui5RangeSlider;
@@ -98,6 +100,33 @@ public class Ui5EventsView extends Composite<Div> implements HasDynamicTitle {
 		});
 
 		getContent().add(ui5Button);
+
+
+		//---------- UI5 Multi Combo ----------
+		getContent().add(new H3("Multi Combo"));
+
+		Ui5MultiComboBox ui5MultiComboBox = new Ui5MultiComboBox();
+		ui5MultiComboBox.setLabel("Multi Select");
+		ui5MultiComboBox.setWidth("50%");
+		ui5MultiComboBox.setPlaceholder("select or enter values");
+		ui5MultiComboBox.setAllowCustomValues();
+		ui5MultiComboBox.add(new Ui5MultiComboBoxItem("aa"));
+		ui5MultiComboBox.add(new Ui5MultiComboBoxItem("bb"));
+		ui5MultiComboBox.add(new Ui5MultiComboBoxItem("aaa"));
+		ui5MultiComboBox.add(new Ui5MultiComboBoxItem("bbb"));
+		ui5MultiComboBox.add(new Ui5MultiComboBoxItem("ccc"));
+		ui5MultiComboBox.addChangeListener(e -> {
+			Notification.show("View: Changed");
+		});
+		ui5MultiComboBox.addInputListener(e -> {
+//			Notification.show("View: Input");
+		});
+		ui5MultiComboBox.addSelectionChangeListener(e -> {
+			Notification.show("View: Selection Changed");
+			Notification.show("View: Selection Changed - values=" + e);
+		});
+
+		getContent().add(ui5MultiComboBox);
 
 
 		//---------- UI5 ToggleButton ----------

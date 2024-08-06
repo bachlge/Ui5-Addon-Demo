@@ -45,7 +45,7 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
 		shellBar.setSecondaryTitle("Subtitle");
 
 		shellBar.showNotifications(true);
-		shellBar.setNotificationCount("9");
+		shellBar.setNotificationsCount("9");
 
 		// Avatar
 		Ui5Avatar userAvatar = new Ui5Avatar();

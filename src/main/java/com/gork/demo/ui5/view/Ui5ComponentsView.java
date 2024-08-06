@@ -18,8 +18,6 @@ import com.gork.ui5.Ui5Avatar.AvatarColorScheme;
 import com.gork.ui5.Ui5Avatar.AvatarShape;
 import com.gork.ui5.Ui5Avatar.AvatarSize;
 import com.gork.ui5.Ui5AvatarGroup;
-import com.gork.ui5.Ui5Badge;
-import com.gork.ui5.Ui5Badge.ColorScheme;
 import com.gork.ui5.Ui5Bar;
 import com.gork.ui5.Ui5Bar.BarDesign;
 import com.gork.ui5.Ui5Breadcrumbs;
@@ -42,7 +40,6 @@ import com.gork.ui5.Ui5IllustratedMessage.IllustrationMessageType;
 import com.gork.ui5.Ui5Input;
 import com.gork.ui5.Ui5Label;
 import com.gork.ui5.Ui5List;
-import com.gork.ui5.Ui5ListGroupHeader;
 import com.gork.ui5.Ui5ListItem;
 import com.gork.ui5.Ui5MessageStrip;
 import com.gork.ui5.Ui5MessageStrip.MessageStripDesign;
@@ -66,8 +63,9 @@ import com.gork.ui5.Ui5TabContainer;
 import com.gork.ui5.Ui5TabSeparator;
 import com.gork.ui5.Ui5Table;
 import com.gork.ui5.Ui5TableCell;
-import com.gork.ui5.Ui5TableColumn;
+import com.gork.ui5.Ui5TableHeaderCell;
 import com.gork.ui5.Ui5TableRow;
+import com.gork.ui5.Ui5Tag;
 import com.gork.ui5.Ui5TimePicker;
 import com.gork.ui5.Ui5Timeline;
 import com.gork.ui5.Ui5TimelineItem;
@@ -128,22 +126,20 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		getContent().add(avatarGroup);
 
 
-		//---------- UI5 Badge ----------
-		getContent().add(new H3("Badges"));
+		//---------- UI5 Tag ----------
+		getContent().add(new H3("Tags"));
 
-		Ui5Badge ui5Badge1 = new Ui5Badge();
-		ui5Badge1.add("just some bla bla");
+		Ui5Tag ui5Tag1 = new Ui5Tag();
+		ui5Tag1.add("just some bla bla");
 
-		Ui5Badge ui5Badge2 = new Ui5Badge();
-		ui5Badge2.setColorScheme(ColorScheme.C4);
-		ui5Badge2.add("just more bla bla");
+		Ui5Tag ui5Tag2 = new Ui5Tag();
+		ui5Tag2.add("just more bla bla");
 
-		Ui5Badge ui5Badge3 = new Ui5Badge();
-		ui5Badge3.setColorScheme(ColorScheme.C6);
-		ui5Badge3.addIcon(new Ui5Icon("add"));
-		ui5Badge3.add("even more bla bla");
+		Ui5Tag ui5Tag3 = new Ui5Tag();
+		ui5Tag3.addIcon(new Ui5Icon("add"));
+		ui5Tag3.add("even more bla bla");
 
-		getContent().add(ui5Badge1, ui5Badge2, ui5Badge3);
+		getContent().add(ui5Tag1, ui5Tag2, ui5Tag3);
 
 
 		//---------- UI5 Bar ----------
@@ -345,9 +341,6 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5List ui5List = new Ui5List();
 		ui5List.setHeaderText("A List containing a few items");
 
-		Ui5ListGroupHeader group1 = new Ui5ListGroupHeader();
-		group1.add("Group of items");
-
 		Ui5ListItem li1 = new Ui5ListItem();
 		li1.add("Item #1");
 		Ui5ListItem li2 = new Ui5ListItem();
@@ -355,7 +348,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5ListItem li3 = new Ui5ListItem();
 		li3.add("Item #3");
 
-		ui5List.add(group1, li1, li2, li3);
+		ui5List.add(li1, li2, li3);
 		ui5List.setFooterText("List contains " + ui5List.getNumItems() + " items");
 
 		getContent().add(ui5List);
@@ -575,7 +568,7 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		ui5ShellBar.setSecondaryTitle("Subtitle");
 
 		ui5ShellBar.showNotifications(true);
-		ui5ShellBar.setNotificationCount("9");
+		ui5ShellBar.setNotificationsCount("9");
 
 		// Avatar
 		Ui5Avatar userAvatar = new Ui5Avatar();
@@ -709,11 +702,11 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5Table ui5Table = new Ui5Table();
 
 		// Table Columns
-		Ui5TableColumn col1 = new Ui5TableColumn();
+		Ui5TableHeaderCell col1 = new Ui5TableHeaderCell();
 		col1.add("1st column");
-		Ui5TableColumn col2 = new Ui5TableColumn();
+		Ui5TableHeaderCell col2 = new Ui5TableHeaderCell();
 		col2.add("2nd column");
-		Ui5TableColumn col3 = new Ui5TableColumn();
+		Ui5TableHeaderCell col3 = new Ui5TableHeaderCell();
 		col3.add("last column");
 
 		ui5Table.add(col1, col2, col3);
@@ -753,11 +746,11 @@ public class Ui5ComponentsView extends Composite<Div> implements HasDynamicTitle
 		Ui5Table ui5EmptyTable = new Ui5Table();
 
 		// Table Columns
-		Ui5TableColumn col1e = new Ui5TableColumn();
+		Ui5TableHeaderCell col1e = new Ui5TableHeaderCell();
 		col1e.add("1st column");
-		Ui5TableColumn col2e = new Ui5TableColumn();
+		Ui5TableHeaderCell col2e = new Ui5TableHeaderCell();
 		col2e.add("2nd column");
-		Ui5TableColumn col3e = new Ui5TableColumn();
+		Ui5TableHeaderCell col3e = new Ui5TableHeaderCell();
 		col3e.add("last column");
 
 		ui5EmptyTable.add(col1e, col2e, col3e);

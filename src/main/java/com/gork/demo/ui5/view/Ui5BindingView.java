@@ -166,7 +166,7 @@ public class Ui5BindingView extends Composite<Div> implements HasDynamicTitle {
 		binder.forField(inputText).bind(Testdata::getText, Testdata::setText);
 		binder.forField(switch1).bind(Testdata::getBooleanTrue, Testdata::setBooleanTrue);
 		binder.forField(switch2).bind(Testdata::getBooleanFalse, Testdata::setBooleanFalse);
-		binder.forField(slider).bind(Testdata::getInteger, Testdata::setInteger);
+//		binder.forField(slider).bind(Testdata::getInteger, Testdata::setInteger);
 		binder.forField(toggle).bind(Testdata::getBooleanTrue, Testdata::setBooleanTrue);
 
 
@@ -204,7 +204,7 @@ public class Ui5BindingView extends Composite<Div> implements HasDynamicTitle {
 		public void setBooleanFalse(boolean booleanFalse) {
 			this.booleanFalse = booleanFalse;
 		}
-		public int getInteger() {
+		public Integer getInteger() {
 			return integer;
 		}
 		public void setInteger(int integer) {
