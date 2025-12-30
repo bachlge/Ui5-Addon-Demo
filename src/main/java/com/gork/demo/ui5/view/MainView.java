@@ -22,7 +22,6 @@ import com.vaadin.flow.router.RouterLink;
 //@StyleSheet("context://styles/styles.css")
 //@CssImport("context://styles/styles.css")
 @PreserveOnRefresh
-@JsModule("@vaadin/vaadin-lumo-styles/presets/compact.js")
 public class MainView extends AppLayout {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(MainView.class);

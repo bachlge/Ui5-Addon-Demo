@@ -1,7 +1,10 @@
 /**
  * Demo of UI5 WebComponents implemented in the UI5-Addon
- * this vied does not use the Vaadin MainView, but UI5 ShellBar and SideNavigation
+ * this view does not use the Vaadin MainView, but UI5 ShellBar and SideNavigation
  * 
+ * also uses:
+ *  - Ui5UserMenu & it's events
+ *  - Ui5ProductSwitch
  */
 package com.gork.demo.ui5.view;
 
@@ -13,10 +16,15 @@ import org.slf4j.LoggerFactory;
 import com.gork.ui5.Ui5Avatar;
 import com.gork.ui5.Ui5Avatar.AvatarShape;
 import com.gork.ui5.Ui5ListItem;
+import com.gork.ui5.Ui5ProductSwitch;
+import com.gork.ui5.Ui5ProductSwitchItem;
 import com.gork.ui5.Ui5ShellBar;
 import com.gork.ui5.Ui5SideNavigation;
 import com.gork.ui5.Ui5SideNavigationItem;
 import com.gork.ui5.Ui5SideNavigationSubItem;
+import com.gork.ui5.Ui5UserMenu;
+import com.gork.ui5.Ui5UserMenuAccount;
+import com.gork.ui5.Ui5UserMenuItem;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
@@ -45,7 +53,7 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
 		shellBar.setSecondaryTitle("Subtitle");
 
 		shellBar.showNotifications(true);
-		shellBar.setNotificationsCount("9");
+		shellBar.setNotificationsCount("42");
 
 		// Avatar
 		Ui5Avatar userAvatar = new Ui5Avatar();
@@ -68,6 +76,61 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
 
 		shellBar.add(menu1, menu2);
 
+		//---------- Shell Bar -> User Menu ----------
+		Ui5UserMenu userMenu = new Ui5UserMenu();
+		shellBar.addUserMenu(userMenu);
+		shellBar.add(userMenu);
+
+		Ui5UserMenuItem userMenuItem1 = new Ui5UserMenuItem();
+		userMenuItem1.setIcon("employee");
+		userMenuItem1.setText("User Menu Item 1");
+		userMenuItem1.setTooltip("Tooltip of userMenuItem1");
+		userMenuItem1.addDetailClickEventListener(e -> {
+			LOGGER.info("User Menu Item#1 Detail clicked.");
+		});
+
+		Ui5UserMenuItem userMenuItem2 = new Ui5UserMenuItem();
+		userMenuItem2.setIcon("employee");
+		userMenuItem2.setText("User Menu Item 1");
+		userMenuItem2.setTooltip("Tooltip of userMenuItem1");
+		userMenuItem2.addDetailClickEventListener(e -> {
+			LOGGER.info("User Menu Item#2 Detail clicked.");
+		});
+
+		userMenu.add(userMenuItem1, userMenuItem2);
+
+		Ui5UserMenuAccount userMenuAccount1 = new Ui5UserMenuAccount();
+		userMenuAccount1.setAvatarInitials("A.1.");
+		Ui5UserMenuAccount userMenuAccount2 = new Ui5UserMenuAccount();
+		userMenuAccount1.setAvatarInitials("A.1.");
+		
+		userMenu.addAccount(userMenuAccount1);
+		userMenu.addAccount(userMenuAccount2);
+
+		userMenu.addOpenEventListener(e -> {
+			LOGGER.info("User Menu opened.");
+		});
+		userMenu.addItemClickEventListener(e->{
+			LOGGER.info("User Menu Item clicked.");
+		});
+
+		//---------- Shell Bar -> Product Switch ----------
+		Ui5ProductSwitch productSwitch = new Ui5ProductSwitch();
+		shellBar.addProductSwitch(productSwitch);
+
+		Ui5ProductSwitchItem productSwitchItem1 = new Ui5ProductSwitchItem();
+		productSwitchItem1.setTitleText("productSwitchItem#1");
+		productSwitchItem1.addClickListener(e -> {
+			LOGGER.info("Product Switch Item#1 clicked.");
+		});
+
+		Ui5ProductSwitchItem productSwitchItem2 = new Ui5ProductSwitchItem();
+		productSwitchItem2.setTitleText("productSwitchItem#2");
+		productSwitchItem2.addClickListener(e -> {
+			LOGGER.info("Product Switch Item#2 clicked.");
+		});
+
+		productSwitch.add(productSwitchItem1, productSwitchItem2);
 
 		//---------- UI5 Side Navigation ----------
 		Ui5SideNavigation sideNavigation = new Ui5SideNavigation(); 
@@ -110,7 +173,20 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
 
 		sideNavigation.add(sideNavigationItem0, sideNavigationItem1, sideNavigationItem2, sideNavigationItem3);
 
-
+		//---------- Shell Bar Events ----------
+		shellBar.addProfileClickListener(e -> {
+			LOGGER.info("Shell Bar: Profile clicked.");
+		});
+		shellBar.addNotificatonsClickListener(e -> {
+			LOGGER.info("Shell Bar: Notifications clicked.");
+		});
+		shellBar.addProductSwitchClickListener(e -> {
+			LOGGER.info("Shell Bar: Product Switch clicked.");
+		});
+		shellBar.addLogoClickListener(e -> {
+			LOGGER.info("Shell Bar: Logo clicked.");
+		});
+		
 		//---------- Copyright ----------
         Paragraph copyright = new Paragraph();
 		copyright.setText(getTranslation("copyright"));
@@ -128,7 +204,6 @@ public class StandaloneView extends Composite<Div> implements HasDynamicTitle {
     private void init() {
     	LOGGER.info("init ...");
     }
-
 
 	@Override
 	public String getPageTitle() {
